@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy iPhone 16 Pro - Apple</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="background: #000; color: #fff;">
+
+    <nav>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="specs.html">Specs</a></li>
+            <li><a href="buy.html" class="active">Buy</a></li>
+        </ul>
+    </nav>
+
+    <div class="buy-container">
+        <div class="product-image">
+            <img src="iphone16.png.png" alt="iPhone 16 Plus" id="main-img">
+        </div>
+
+        <div class="selection-panel">
+            <h1 class="buy-title">Buy iPhone 16 Plus</h1>
+            <p class="price-tag">From $999 or $41.62/mo.</p>
+
+            <div class="storage-section">
+                <h3>How much storage do you need?</h3>
+                <div class="storage-grid">
+                    <div class="storage-option" onclick="selectStorage(this, '$999')">
+                        <span class="capacity">128<sup>GB</sup></span>
+                        <span class="price">From $999</span>
+                    </div>
+                    <div class="storage-option" onclick="selectStorage(this, '$1099')">
+                        <span class="capacity">256<sup>GB</sup></span>
+                        <span class="price">From $1099</span>
+                    </div>
+                    <div class="storage-option" onclick="selectStorage(this, '$1299')">
+                        <span class="capacity">512<sup>GB</sup></span>
+                        <span class="price">From $1299</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-section">
+    <h3>Pick your favorite color.</h3>
+    <div class="color-grid">
+        <div class="color-item" onclick="changeColor('Natural Titanium', '#a29e95')">
+            <div class="color-circle" style="background: #a29e95;"></div>
+            <span>Natural</span>
+        </div>
+        <div class="color-item" onclick="changeColor('Black Titanium', '#3b3b3b')">
+            <div class="color-circle" style="background: #3b3b3b;"></div>
+            <span>Black</span>
+        </div>
+        <div class="color-item" onclick="changeColor('White Titanium', '#f2f2f2')">
+            <div class="color-circle" style="background: #f2f2f2;"></div>
+            <span>White</span>
+        </div>
+        <div class="color-item" onclick="changeColor('Desert Titanium', '#c5b097')">
+            <div class="color-circle" style="background: #c5b097;"></div>
+            <span>Desert</span>
+        </div>
+    </div>
+    <p id="selected-color-text">Color: <strong>Natural Titanium</strong></p>
+</div>
+
+            <button class="add-to-bag">Add to Bag</button>
+        </div>
+    </div>
+    <section class="ecosystem-section">
+    <h2 class="section-title">Keep building your ecosystem.</h2>
+    <div class="gadget-grid">
+        <div class="gadget-card">
+            <div class="gadget-img-box">
+                <img src="applewatch.png.png" alt="Apple Watch"> 
+            </div>
+            <h4>Apple Watch Ultra 2</h4>
+            <p>The ultimate sports watch.</p>
+            <a href="#" class="gadget-link">Buy ></a>
+        </div>
+
+        <div class="gadget-card">
+            <div class="gadget-img-box">
+                <img src="appleairpods.png.png" alt="AirPods Pro">
+            </div>
+            <h4>AirPods Pro (2nd Gen)</h4>
+            <p>Magic like you've never heard.</p>
+            <a href="#" class="gadget-link">Buy ></a>
+        </div>
+
+        <div class="gadget-card">
+            <div class="gadget-img-box">
+                <img src="AppleMacBook.png.png" alt="MacBook Pro">
+            </div>
+            <h4>MacBook Pro</h4>
+            <p>Mind-blowing. Head-turning.</p>
+            <a href="#" class="gadget-link">Buy ></a>
+        </div>
+    </div>
+</section>
+
+    <script>
+        function selectStorage(element, price) {
+            // Saare options se 'selected' class hatao
+            document.querySelectorAll('.storage-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            // Clicked element par 'selected' class lagao
+            element.classList.add('selected');
+            // Price update karo
+            document.querySelector('.price-tag').innerText = "From " + price + " or approx. EMI available";
+        }
+        function changeColor(colorName, colorHex) {
+            document.querySelector('#selected-color-text').innerHTML = `Color: <strong>${colorName}</strong>`;
+            
+            document.querySelectorAll('.color-item').forEach(item => {
+                item.classList.remove('active-color');
+            });
+            
+            // event.currentTarget ka use karke active class lagana
+            event.currentTarget.classList.add('active-color');
+            
+            // Image shadow badalne ke liye (Optional)
+            document.getElementById('main-img').style.filter = `drop-shadow(0 0 20px ${colorHex})`;
+        }
+    </script>
+    <footer class="apple-footer">
+        <div class="footer-content">
+            <p>1. Trade‑in values will vary based on the condition, year, and configuration of your eligible trade‑in
+                device.</p>
+            <p>2. Available for qualified customers only. 18+ items subject to credit approval.</p>
+            <hr>
+            <div class="footer-bottom">
+                <div class="footer-info">
+                    <span>Copyright © 2026 Shubham Webtech. All rights reserved.</span>
+                </div>
+
+                <div class="social-links">
+                    <a href="https://github.com/Shubham-Webtech" target="_blank" class="social-icon">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                    <a href="https://www.youtube.com/channel/UCHlEMOUIWLJDxQzmOoYNCOQ" target="_blank"
+                        class="social-icon">
+                        <i class="fab fa-youtube"></i> YouTube
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
